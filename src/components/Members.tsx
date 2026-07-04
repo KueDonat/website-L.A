@@ -319,18 +319,11 @@ export default function Members() {
                     <p className="text-zinc-500 text-[10px] font-mono mt-1">
                       REF: {user.id.slice(-6)}
                     </p>
+                    <p className="text-[#991b1b] text-xs font-black uppercase tracking-[0.15em] mt-2">
+                      {MEMBER_DETAILS[user.id]?.roles?.[0] || "Staff L.A"}
+                    </p>
                   </div>
                 </div>
-
-                {/* POST-IT DECORATION */}
-                {index % 3 === 0 && (
-                  <div className="absolute -right-8 -bottom-10 w-24 h-24 bg-yellow-200 shadow-md rotate-12 p-3 text-[10px] text-zinc-700 font-mono hidden sm:block">
-                    <p>
-                      NOTE: {MEMBER_DETAILS[user.id]?.roles?.[0] || "REDACTED"}
-                    </p>
-                    <div className="absolute top-0 right-0 w-4 h-4 bg-yellow-300 shadow-inner" />
-                  </div>
-                )}
               </motion.div>
             </FadeIn>
           ))}
