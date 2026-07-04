@@ -40,10 +40,6 @@ export default function NetworkParticles() {
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
         ctx.fillStyle = this.color;
         ctx.fill();
-        
-        // Add subtle glow to points
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = this.color;
       }
 
       update(canvasWidth: number, canvasHeight: number) {
@@ -127,9 +123,22 @@ export default function NetworkParticles() {
       }
     }
 
+    let animationFrameId: number;
+    let isVisible = true;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isVisible = entry.isIntersecting;
+        });
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(canvas);
+
     function animate() {
-      requestAnimationFrame(animate);
-      if (!ctx) return;
+      animationFrameId = requestAnimationFrame(animate);
+      if (!ctx || !isVisible) return;
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < particles.length; i++) {
@@ -164,6 +173,8 @@ export default function NetworkParticles() {
     animate();
 
     return () => {
+      observer.disconnect();
+      cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseout", handleMouseOut);

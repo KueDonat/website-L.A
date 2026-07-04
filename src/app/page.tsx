@@ -1,5 +1,5 @@
 "use client";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import { useEffect, useState } from "react"; // Tambahkan useState
 import Navbar from "@/components/Navbar";
 import AnimatedTitle from "@/components/AnimatedTitle";
@@ -12,21 +12,10 @@ import NetworkParticles from "@/components/NetworkParticles";
 
 export default function Home() {
   const [mounted, setMounted] = useState(false); // State untuk cek sudah di browser atau belum
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const spotlightX = useSpring(mouseX, { damping: 25, stiffness: 150 });
-  const spotlightY = useSpring(mouseY, { damping: 25, stiffness: 150 });
 
   useEffect(() => {
     setMounted(true); // Set true setelah komponen muncul di browser
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
+  }, []);
 
   return (
     <main className="relative bg-black overflow-x-hidden">
@@ -36,12 +25,6 @@ export default function Home() {
         id="home"
         className="h-screen flex flex-col items-center justify-center relative px-6 text-white overflow-hidden bg-[#020202]"
       >
-        {/* SPOTLIGHT MOUSE */}
-        <motion.div
-          className="absolute z-[2] w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"
-          style={{ x: spotlightX, y: spotlightY, left: -300, top: -300 }}
-        />
-
         {/* EFEK GRID FUTURISTIK & GLOW BESAR DI TENGAH */}
         <div className="absolute inset-0 bg-[#050505] bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:60px_60px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_20%,transparent_100%)] pointer-events-none"></div>
 
@@ -55,42 +38,12 @@ export default function Home() {
         {mounted && (
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] max-w-[800px] aspect-square pointer-events-none z-[0] flex items-center justify-center">
             {/* Bola Biru */}
-            <motion.div 
-              animate={{ 
-                x: [0, 60, 0, -60, 0],
-                y: [0, -60, 60, 40, 0],
-                scale: [1, 1.2, 1, 0.9, 1]
-              }}
-              transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute w-[300px] h-[300px] bg-blue-500/20 blur-[100px] rounded-full mix-blend-screen"
-            />
+            <div className="absolute w-[300px] h-[300px] bg-blue-500/20 blur-[100px] rounded-full mix-blend-screen animate-float-slow" />
             {/* Bola Emas (Aksen Mewah) */}
-            <motion.div 
-              animate={{ 
-                x: [0, -80, 0, 80, 0],
-                y: [0, 50, -50, -40, 0],
-                scale: [0.9, 1, 1.3, 1, 0.9]
-              }}
-              transition={{ duration: 18, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-              className="absolute w-[250px] h-[250px] bg-gold-500/15 blur-[100px] rounded-full mix-blend-screen"
-            />
+            <div className="absolute w-[250px] h-[250px] bg-gold-500/15 blur-[100px] rounded-full mix-blend-screen animate-pulse-slow" />
             {/* Cincin Futuristik Abstrak */}
-            <motion.div 
-              animate={{ 
-                rotate: 360,
-                scale: [1, 1.1, 1]
-              }}
-              transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-              className="absolute w-100 h-100 border border-blue-500/10 rounded-full"
-            />
-            <motion.div 
-              animate={{ 
-                rotate: -360,
-                scale: [1.1, 1, 1.1]
-              }}
-              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              className="absolute w-125 h-125 border border-gold-500/5 rounded-full"
-            />
+            <div className="absolute w-100 h-100 border border-blue-500/10 rounded-full animate-rotate-clockwise" />
+            <div className="absolute w-125 h-125 border border-gold-500/5 rounded-full animate-rotate-counter" />
           </div>
         )}
 

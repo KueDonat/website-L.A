@@ -2,53 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MEMBER_DETAILS } from "./Members";
 
 export default function LoadingScreen({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const [showContent, setShowContent] = useState(false);
 
   useEffect(() => {
-    // Preload Content Logic
-    const handleLoad = async () => {
-      try {
-        // Fetch data members
-        const res = await fetch("/api/members");
-        if (!res.ok) throw new Error("Failed to load members");
-        const membersData: { id: string; avatar: string }[] = await res.json();
-
-        // Kumpulkan semua URL gambar yang perlu di-preload (Avatar & Banner)
-        const imageUrls: string[] = [];
-        membersData.forEach((user) => {
-          if (user.avatar) {
-            imageUrls.push(`https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png`);
-          }
-          if (MEMBER_DETAILS[user.id]?.banner) {
-            imageUrls.push(MEMBER_DETAILS[user.id].banner);
-          }
-        });
-
-        // Preload semua gambar
-        await Promise.all(
-          imageUrls.map(
-            (url) =>
-              new Promise((resolve) => {
-                const img = new Image();
-                img.onload = resolve;
-                img.onerror = resolve; // tetep resolve meskipun gagal
-                img.src = url;
-              })
-          )
-        );
-
-        // Sedikit delay smooth setelah gambar selesai di cache browser
-        setTimeout(() => {
-          setIsLoading(false);
-        }, 800);
-      } catch (err) {
-        console.error(err);
+    const handleLoad = () => {
+      // Smooth fade out loading screen
+      setTimeout(() => {
         setIsLoading(false);
-      }
+      }, 500);
     };
 
     if (document.readyState === "complete") {

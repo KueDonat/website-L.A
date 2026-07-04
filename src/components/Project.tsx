@@ -35,6 +35,25 @@ const PROJECT_DATA = [
     type: "Podcast",
     imageFallback: "/projects/RAMOON(1).jpg",
   },
+  {
+    id: 4,
+    serverName: "Ravenville",
+    eventName: "Midnight With L.A",
+    description: "Event jamming untuk mengisi keseruan dan hiburan malam hari.",
+    audience: "90+",
+    type: "Jamming Session",
+    imageFallback: "/projects/MidnightWithLA.png",
+  },
+  {
+    id: 5,
+    serverName: "Ravenville",
+    eventName: "LAH TUMBEN RADIO : 109.5FM",
+    description:
+      "Kolaborasi spesial siaran radio interaktif dengan berbagai keseruan obrolan, request lagu, dan menyapa pendengar.",
+    audience: "60+",
+    type: "Radio Station",
+    imageFallback: "/projects/TumbenRadio.png",
+  },
 ];
 
 export default function Project() {
