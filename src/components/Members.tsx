@@ -64,24 +64,24 @@ export const MEMBER_DETAILS: Record<
       },
     ],
   },
-  "762016751810117712": {
-    banner:
-      "https://images.unsplash.com/photo-1649416097303-ddf0c8a68fc3?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    quote: '"Born To Work."',
-    roles: ["Creative Lead", "Designer", "Host"],
-    socials: [
-      {
-        platform: "Spotify",
-        url: "https://open.spotify.com/user/31kmkeruxlbtm2s4kfp6nben3pbq?si=fnRvRpRXQ9yHJFT5UOWIHg",
-        icon: FaSpotify,
-      },
-      {
-        platform: "Tiktok",
-        url: "https://www.tiktok.com/@fhryz2z?_r=1&_t=ZS-95J9jcXqgvX",
-        icon: FaTiktok,
-      },
-    ],
-  },
+  // "762016751810117712": {
+  //   banner:
+  //     "https://images.unsplash.com/photo-1649416097303-ddf0c8a68fc3?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  //   quote: '"Born To Work."',
+  //   roles: ["Creative Lead", "Designer", "Host"],
+  //   socials: [
+  //     {
+  //       platform: "Spotify",
+  //       url: "https://open.spotify.com/user/31kmkeruxlbtm2s4kfp6nben3pbq?si=fnRvRpRXQ9yHJFT5UOWIHg",
+  //       icon: FaSpotify,
+  //     },
+  //     {
+  //       platform: "Tiktok",
+  //       url: "https://www.tiktok.com/@fhryz2z?_r=1&_t=ZS-95J9jcXqgvX",
+  //       icon: FaTiktok,
+  //     },
+  //   ],
+  // },
   "1380038926793703495": {
     banner:
       "https://wsrv.nl/?url=i.pinimg.com/originals/c9/e0/9a/c9e09aed17cef8abb78364a6f19db7ff.gif&n=-1",
@@ -100,7 +100,6 @@ export const MEMBER_DETAILS: Record<
       },
     ],
   },
-  
 };
 
 interface DiscordUser {
@@ -121,11 +120,13 @@ const Pin = ({ color = "#dc2626" }: { color?: string }) => (
 );
 
 const AdhesiveTape = ({ className = "" }: { className?: string }) => (
-  <div 
+  <div
     className={`absolute w-12 h-6 bg-white/20 backdrop-blur-[2px] border border-white/10 shadow-sm mix-blend-overlay rotate-45 ${className}`}
-    style={{ 
-      backgroundImage: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.1) 100%)',
-      maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)' 
+    style={{
+      backgroundImage:
+        "linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.1) 100%)",
+      maskImage:
+        "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
     }}
   />
 );
@@ -157,12 +158,56 @@ const InvestigationStrings = () => (
     xmlns="http://www.w3.org/2000/svg"
   >
     {/* More organic "web" of investigation lines */}
-    <line x1="5%" y1="15%" x2="35%" y2="45%" stroke="#991b1b" strokeWidth="1.5" strokeDasharray="4,2" />
-    <line x1="82%" y1="20%" x2="65%" y2="55%" stroke="#991b1b" strokeWidth="1.5" />
-    <line x1="12%" y1="75%" x2="42%" y2="58%" stroke="#991b1b" strokeWidth="2" />
-    <line x1="88%" y1="80%" x2="68%" y2="52%" stroke="#991b1b" strokeWidth="1.2" strokeDasharray="8,4" />
-    <line x1="25%" y1="10%" x2="10%" y2="30%" stroke="#991b1b" strokeWidth="1" />
-    <line x1="75%" y1="85%" x2="95%" y2="65%" stroke="#991b1b" strokeWidth="1" />
+    <line
+      x1="5%"
+      y1="15%"
+      x2="35%"
+      y2="45%"
+      stroke="#991b1b"
+      strokeWidth="1.5"
+      strokeDasharray="4,2"
+    />
+    <line
+      x1="82%"
+      y1="20%"
+      x2="65%"
+      y2="55%"
+      stroke="#991b1b"
+      strokeWidth="1.5"
+    />
+    <line
+      x1="12%"
+      y1="75%"
+      x2="42%"
+      y2="58%"
+      stroke="#991b1b"
+      strokeWidth="2"
+    />
+    <line
+      x1="88%"
+      y1="80%"
+      x2="68%"
+      y2="52%"
+      stroke="#991b1b"
+      strokeWidth="1.2"
+      strokeDasharray="8,4"
+    />
+    <line
+      x1="25%"
+      y1="10%"
+      x2="10%"
+      y2="30%"
+      stroke="#991b1b"
+      strokeWidth="1"
+    />
+    <line
+      x1="75%"
+      y1="85%"
+      x2="95%"
+      y2="65%"
+      stroke="#991b1b"
+      strokeWidth="1"
+    />
   </svg>
 );
 
@@ -229,27 +274,27 @@ export default function Members() {
       <div className="absolute inset-0 border-[20px] sm:border-[40px] border-[#3e2723] shadow-inner pointer-events-none z-10" />
       <div className="absolute inset-0 border-[2px] border-black/50 pointer-events-none z-10" />
 
-        {/* INVESTIGATION DECORATIONS */}
-        <div className="absolute inset-0 z-5 pointer-events-none">
-          <InvestigationStrings />
-          <CrimeSceneMarker
-            top="18%"
-            left="8%"
-            label="REF: 34.0522° N, 118.2437° W"
-          />
-          <CrimeSceneMarker
-            top="52%"
-            left="88%"
-            label="REF: 33.9416° N, 118.4085° W"
-          />
-          <CrimeSceneMarker
-            top="82%"
-            left="12%"
-            label="REF: 34.0195° N, 118.4912° W"
-          />
-          <CrimeSceneMarker top="15%" left="75%" label="SECTOR 09" />
-          <CrimeSceneMarker top="92%" left="65%" label="CONFIDENTIAL SITE B" />
-        </div>
+      {/* INVESTIGATION DECORATIONS */}
+      <div className="absolute inset-0 z-5 pointer-events-none">
+        <InvestigationStrings />
+        <CrimeSceneMarker
+          top="18%"
+          left="8%"
+          label="REF: 34.0522° N, 118.2437° W"
+        />
+        <CrimeSceneMarker
+          top="52%"
+          left="88%"
+          label="REF: 33.9416° N, 118.4085° W"
+        />
+        <CrimeSceneMarker
+          top="82%"
+          left="12%"
+          label="REF: 34.0195° N, 118.4912° W"
+        />
+        <CrimeSceneMarker top="15%" left="75%" label="SECTOR 09" />
+        <CrimeSceneMarker top="92%" left="65%" label="CONFIDENTIAL SITE B" />
+      </div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-20">
         <FadeIn>
@@ -259,7 +304,7 @@ export default function Members() {
               {/* ADHESIVE TAPE (The solatip) */}
               <AdhesiveTape className="-top-3 -left-4 rotate-[-35deg] w-16 h-8 opacity-80" />
               <AdhesiveTape className="-bottom-3 -right-4 rotate-[-35deg] w-16 h-8 opacity-80" />
-              
+
               <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase italic text-[#2c1810] font-sans">
                 CREW
               </h2>
@@ -477,13 +522,18 @@ export default function Members() {
                           {(
                             MEMBER_DETAILS[selectedMember.id]?.socials || []
                           ).map((social, i) => {
-                            const isPlaceholder = social.url === "#" || !social.url;
+                            const isPlaceholder =
+                              social.url === "#" || !social.url;
                             return (
                               <a
                                 key={i}
                                 href={isPlaceholder ? undefined : social.url}
                                 target={isPlaceholder ? undefined : "_blank"}
-                                rel={isPlaceholder ? undefined : "noopener noreferrer"}
+                                rel={
+                                  isPlaceholder
+                                    ? undefined
+                                    : "noopener noreferrer"
+                                }
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   if (isPlaceholder) e.preventDefault();
