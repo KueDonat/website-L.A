@@ -64,24 +64,24 @@ export const MEMBER_DETAILS: Record<
       },
     ],
   },
-  // "762016751810117712": {
-  //   banner:
-  //     "https://images.unsplash.com/photo-1649416097303-ddf0c8a68fc3?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-  //   quote: '"Born To Work."',
-  //   roles: ["Creative Lead", "Designer", "Host"],
-  //   socials: [
-  //     {
-  //       platform: "Spotify",
-  //       url: "https://open.spotify.com/user/31kmkeruxlbtm2s4kfp6nben3pbq?si=fnRvRpRXQ9yHJFT5UOWIHg",
-  //       icon: FaSpotify,
-  //     },
-  //     {
-  //       platform: "Tiktok",
-  //       url: "https://www.tiktok.com/@fhryz2z?_r=1&_t=ZS-95J9jcXqgvX",
-  //       icon: FaTiktok,
-  //     },
-  //   ],
-  // },
+  "371895533931069442": {
+    banner:
+      "https://images.unsplash.com/photo-1649416097303-ddf0c8a68fc3?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    quote: '"-"',
+    roles: ["Event Organizer", "Soundman"],
+    socials: [
+      {
+        platform: "Spotify",
+        url: "#",
+        icon: FaSpotify,
+      },
+      {
+        platform: "Tiktok",
+        url: "#",
+        icon: FaTiktok,
+      },
+    ],
+  },
   "1380038926793703495": {
     banner:
       "https://wsrv.nl/?url=i.pinimg.com/originals/c9/e0/9a/c9e09aed17cef8abb78364a6f19db7ff.gif&n=-1",
@@ -96,6 +96,78 @@ export const MEMBER_DETAILS: Record<
       {
         platform: "Tiktok",
         url: "https://www.tiktok.com/@alexandras._tea?_r=1&_t=ZS-95J9Wr73MQu",
+        icon: FaTiktok,
+      },
+    ],
+  },
+  "1103747453775269910": {
+    banner:
+      "https://wsrv.nl/?url=i.pinimg.com/originals/c9/e0/9a/c9e09aed17cef8abb78364a6f19db7ff.gif&n=-1",
+    quote: '""',
+    roles: ["Event Organizer"],
+    socials: [
+      {
+        platform: "Instagram",
+        url: "#",
+        icon: FaInstagram,
+      },
+      {
+        platform: "Tiktok",
+        url: "#",
+        icon: FaTiktok,
+      },
+    ],
+  },
+  "1170251480679325747": {
+    banner:
+      "https://wsrv.nl/?url=i.pinimg.com/originals/c9/e0/9a/c9e09aed17cef8abb78364a6f19db7ff.gif&n=-1",
+    quote: '""',
+    roles: ["Event Organizer"],
+    socials: [
+      {
+        platform: "Instagram",
+        url: "#",
+        icon: FaInstagram,
+      },
+      {
+        platform: "Tiktok",
+        url: "#",
+        icon: FaTiktok,
+      },
+    ],
+  },
+  "755042425067798558": {
+    banner:
+      "https://wsrv.nl/?url=i.pinimg.com/originals/c9/e0/9a/c9e09aed17cef8abb78364a6f19db7ff.gif&n=-1",
+    quote: '""',
+    roles: ["Event Organizer"],
+    socials: [
+      {
+        platform: "Instagram",
+        url: "#",
+        icon: FaInstagram,
+      },
+      {
+        platform: "Tiktok",
+        url: "#",
+        icon: FaTiktok,
+      },
+    ],
+  },
+  "1351656609876807835": {
+    banner:
+      "https://wsrv.nl/?url=i.pinimg.com/originals/c9/e0/9a/c9e09aed17cef8abb78364a6f19db7ff.gif&n=-1",
+    quote: '""',
+    roles: ["Event Organizer"],
+    socials: [
+      {
+        platform: "Instagram",
+        url: "#",
+        icon: FaInstagram,
+      },
+      {
+        platform: "Tiktok",
+        url: "#",
         icon: FaTiktok,
       },
     ],
