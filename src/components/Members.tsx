@@ -172,6 +172,24 @@ export const MEMBER_DETAILS: Record<
       },
     ],
   },
+  "798140384962019368": {
+    banner:
+      "https://wsrv.nl/?url=i.pinimg.com/originals/c9/e0/9a/c9e09aed17cef8abb78364a6f19db7ff.gif&n=-1",
+    quote: '""',
+    roles: ["Event Organizer"],
+    socials: [
+      {
+        platform: "Instagram",
+        url: "#",
+        icon: FaInstagram,
+      },
+      {
+        platform: "Tiktok",
+        url: "#",
+        icon: FaTiktok,
+      },
+    ],
+  },
 };
 
 interface DiscordUser {
